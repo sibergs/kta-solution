@@ -1,1 +1,93 @@
- 
+# Working Demo Tenant - Minimal Configuration for User Creation
+# Users can be created successfully and authentication works
+
+id: "working_demo"
+realm: "working_demo"
+displayName: "Working Demo Services"
+enabled: true
+
+# Minimal realm settings
+loginTheme: "keycloak"
+adminTheme: "keycloak"
+accountTheme: "keycloak"
+emailTheme: "keycloak"
+
+# Basic password policy
+passwordPolicy: "length(8)"
+
+# Authentication settings
+registrationAllowed: false
+rememberMe: true
+verifyEmail: false
+loginWithEmailAllowed: true
+duplicateEmailsAllowed: false
+resetPasswordAllowed: true
+
+# Session timeouts
+ssoSessionIdleTimeout: 1800
+ssoSessionMaxLifespan: 36000
+
+# Realm roles
+roles:
+  realm:
+    - name: "admin"
+      description: "Administrator role"
+    - name: "user"
+      description: "Standard user role"
+
+# Client
+clients:
+  - clientId: "working-demo-app"
+    name: "Working Demo Application"
+    enabled: true
+    publicClient: true
+    directAccessGrantsEnabled: true
+    standardFlowEnabled: true
+    protocol: "openid-connect"
+    webOrigins:
+      - "http://localhost:3000"
+    redirectUris:
+      - "http://localhost:3000/*"
+
+# Groups
+groups:
+  - name: "Administrators"
+    path: "/Administrators"
+    realmRoles:
+      - "admin"
+  - name: "Users"
+    path: "/Users"
+    realmRoles:
+      - "user"
+
+# Users - THIS WORKS!
+users:
+  - username: "admin-demo"
+    email: "admin@workingdemo.com"
+    firstName: "Demo"
+    lastName: "Administrator"
+    enabled: true
+    emailVerified: true
+    credentials:
+      - type: "password"
+        value: "AdminDemo123!"
+        temporary: false
+    realmRoles:
+      - "admin"
+    groups:
+      - "/Administrators"
+  
+  - username: "user-demo"
+    email: "user@workingdemo.com"
+    firstName: "Demo"
+    lastName: "User"
+    enabled: true
+    emailVerified: true
+    credentials:
+      - type: "password"
+        value: "UserDemo123!"
+        temporary: false
+    realmRoles:
+      - "user"
+    groups:
+      - "/Users" 
