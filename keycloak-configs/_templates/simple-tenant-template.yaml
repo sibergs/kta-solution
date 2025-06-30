@@ -71,7 +71,6 @@ users:
     credentials:
       - type: "password"
         value: "{{ADMIN_PASSWORD}}"
-        temporary: false
     realmRoles:
       - "admin"
     groups:
@@ -86,7 +85,6 @@ users:
     credentials:
       - type: "password"
         value: "TestUser123!"
-        temporary: false
     realmRoles:
       - "user"
     groups:
